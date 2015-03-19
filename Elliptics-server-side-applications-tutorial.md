@@ -119,7 +119,7 @@ cocaine-tool app upload --manifest test_app_manifest.json --package test_app.tar
 cocaine-tool profile upload --profile process_isolate.profile --name test_app
 dnet_ioclient -r localhost:1025:2 -g 1 -c "test_app@start-task"
 ```
-Here we create a tar package with app, upload app with attached manifet to elliptics using cocaine-tool, upload profile with name set to app name and send event to start that app.
+Here we create a tar package with app, upload app with attached manifest to elliptics using cocaine-tool, upload profile[TODO: how profiles are matched to apps?] with name set to app name and send event to start that app.
 
 You can test that app is working by calling
 ```bash
