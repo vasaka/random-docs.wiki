@@ -29,28 +29,29 @@ To run elliptics with this config files put them to /etc/elliptics and run comma
 [Full sample config is under the link](https://github.com/vasaka/random-docs/blob/master/elliptics/srw.json), lets go though it in some details.
 
 Services section defines what services will be used in Cocaine layer  
-`
-"services": {  
-    "logging": {  
-        "type": "logging",  
-        "args": {  
-            "port": 12501  
-        }  
-    },  
-    "storage": {  
-        "type": "elliptics"  
-    }  
+```json
+"services": {
+    "logging": {
+        "type": "logging",
+        "args": {
+            "port": 12501
+        }
+    },
+    "storage": {
+        "type": "elliptics"
+    }
 }
-`  
+```  
 logging service and storage service are mandatory, storage should be set to elliptics, uploaded apps would be stored there[TODO: how change to file storage affect app distribution to nodes in case of elliptics managed Cocaine? in standalone Cocaine app will be upploaded to current node only].
 
 [TODO: residual from experiments, probably should be thrown away] 
-`"node": {
+```json
+"node": {
     "type": "node",
     "args": {
         "runlist": "default"
     }
-}`  
+}````
 
 Storages section sets parameters for elliptics storage, list of nodes to connect, set of groups and logging verbosity
 `
@@ -63,8 +64,8 @@ Storages section sets parameters for elliptics storage, list of nodes to connect
             "verbosity": 2[TODO: is it still a number or word should be used?]
         }
     }
-},
-`
+}
+```
 
 I prepared [the mighty script that gets all done](https://github.com/vasaka/random-docs/blob/master/elliptics/init.sh) as a reference  
 
