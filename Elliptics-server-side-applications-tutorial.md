@@ -1,4 +1,4 @@
-# Introduction
+## Introduction
 
 This tutorial is intended to cover the gap in the reverbrain elliptics documentation in server side data processing topic which is outdated and incomplete.
 
@@ -11,11 +11,11 @@ You also will need following packages installed:
 * cocaine-framework-python
 * cocaine-framework-native
 
-# Overview [TODO: consider extending description]
+## Overview [TODO: consider extending description]
 
 Elliptics has a mechanism to run apps on it's nodes intended for processing data put into storage, app engine is event driven and provide mechanism to run data processing apps locally to the data. App engine is a layer on top of Cocaine, and provides own protocol for managing apps and messages. Attempts to mix Cocaine and elliptics app management lead to Elliptics crashes. [TODO: check that this is true] Each app[TODO: or even app instance?] uses its own Cocaine instance, so you won't get any Cocaine balansing capabilities.
 
-# Configuring elliptics
+## Configuring elliptics
 
 Already configured elliptics should have one additional parameter in it's configuration file  
 `"srw_config": "/etc/elliptics/srw.json"`  
@@ -24,7 +24,7 @@ Note that all directories mentioned in the config must be created before launchi
 To run elliptics with this config files put them to /etc/elliptics and run command  
 `dnet_ioserv -c /etc/elliptics/ioserv_srw.json`[TODO: I totally omit if it should run as root or own user, have to investigate]
 
-# Configuring cocaine
+## Configuring cocaine
 
 [Full sample config is under the link](https://github.com/vasaka/random-docs/blob/master/elliptics/srw.json), lets go though it in some details.
 
@@ -68,7 +68,56 @@ Storages section sets parameters for elliptics storage, list of nodes to connect
 }
 ```
 
-I prepared [the mighty script that gets all done](https://github.com/vasaka/random-docs/blob/master/elliptics/init.sh) as a reference  
+I prepared [a mighty script](https://github.com/vasaka/random-docs/blob/master/elliptics/init.sh) that gets all initialization done and runs elliptics service as a reference  
+Note the commented line
+```bash
+dd bs=64 count=10 if=/dev/urandom of=/elliptics/history/ids
+```
+It creates 10 random ranges, you can use it if you don't like how elliptics create ranges by default.
+
+## Python apps
+
+The minimal python application  
+```python
+#!/usr/bin/env python
+from cocaine.worker import Worker
+
+def test_event(request, response):
+    response.close()
+
+W = Worker()
+W.run({"test_event" : test_event})
+```
+This app creates a worker instance and registers a hander for "test_event" which just does nothing. To upload this app to the elliptics you should issue [commands](https://github.com/vasaka/random-docs/blob/master/elliptics/install_test_app.sh):
+```bash
+tar -cf test_app.tar test_app.py
+cocaine-tool app upload --manifest test_app_manifest.json --package test_app.tar --name test_app
+cocaine-tool profile upload --profile process_isolate.profile --name test_app
+dnet_ioclient -r localhost:1025:2 -g 1 -c "test_app@start-task"
+```
+you can test that app is working by calling
+```bash
+dnet_ioclient -r localhost:1025:2 -g 1 -c "test_app@test_event"
+```
+it should show acknowledge answer from each node, if you want to run app on the node with specific key call
+```bash
+dnet_ioclient -r localhost:1025:2 -g 1 -c "test_app@test_event key_string"
+```
+it should show acknowledge from the node with the key.  
+[TODO: add sending events from python and cpp code.]
+
+You also can run app using cocaine mechanism instead of elliptics events, in that case you should change the way events are registered[TODO: this thing with handlers bugs me alot]
+```python
+W = Worker()
+W.run({"test_app@test_event" : test_event})
+```
+Sample code to run app:
+```python
+from cocaine.services import Service
+app = Service("test_app")
+for i in app.enqueue("test_app@test_event", "Hello\n"):
+    print i
+```
 
 questions:
 how apps and profiles are matched when elliptics server side processing is used?  
