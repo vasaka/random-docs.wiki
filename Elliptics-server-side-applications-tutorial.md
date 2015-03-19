@@ -77,6 +77,8 @@ It creates 10 random ranges, you can use it if you don't like how elliptics crea
 
 ## Python apps
 
+To run app in Cocaine you need an app, application manifest, and a profile.
+
 The minimal python application  
 ```python
 #!/usr/bin/env python
@@ -88,14 +90,38 @@ def test_event(request, response):
 W = Worker()
 W.run({"test_event" : test_event})
 ```
-This app creates a worker instance and registers a hander for "test_event" which just does nothing. To upload this app to the elliptics you should issue [commands](https://github.com/vasaka/random-docs/blob/master/elliptics/install_test_app.sh):
+This app creates a worker instance and registers a hander for "test_event" which just does nothing.
+
+Manifest describes how application should run, basic one is just a binary name, see [example](https://github.com/vasaka/random-docs/blob/master/elliptics/test_app_manifest.json)
+```json
+{
+    "slave" : "test_app.py",
+}
+```
+
+Profile describes application isolation, it can be just a [process spawn](https://github.com/vasaka/random-docs/blob/master/elliptics/process_isolate.profile) or [TODO: add another option] or docker
+```json
+
+{
+    "isolate": {
+        "type": "process",
+        "args": {
+            "spool": "/var/tmp/cocaine/spool"
+        }
+    }
+}
+```
+
+To upload this app to the elliptics you should issue [commands](https://github.com/vasaka/random-docs/blob/master/elliptics/install_test_app.sh):
 ```bash
 tar -cf test_app.tar test_app.py
 cocaine-tool app upload --manifest test_app_manifest.json --package test_app.tar --name test_app
 cocaine-tool profile upload --profile process_isolate.profile --name test_app
 dnet_ioclient -r localhost:1025:2 -g 1 -c "test_app@start-task"
 ```
-you can test that app is working by calling
+Here we create a tar package with app, upload app with attached manifet to elliptics using cocaine-tool, upload profile with name set to app name and send event to start that app.
+
+You can test that app is working by calling
 ```bash
 dnet_ioclient -r localhost:1025:2 -g 1 -c "test_app@test_event"
 ```
