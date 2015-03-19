@@ -51,7 +51,8 @@ logging service and storage service are mandatory, storage should be set to elli
     "args": {
         "runlist": "default"
     }
-}````
+}
+```
 
 Storages section sets parameters for elliptics storage, list of nodes to connect, set of groups and logging verbosity
 `
