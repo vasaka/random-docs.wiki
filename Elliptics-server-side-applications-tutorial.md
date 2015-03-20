@@ -3,6 +3,7 @@
 
 This tutorial is intended to cover the gap in the reverbrain elliptics documentation in server side data processing topic which is outdated and incomplete.
 
+Tutorial assumes that you work on ubuntu 14.04, if you want use different distribution the only difference is package setup, which would be painful probably.  
 To proceed with this tutorial you should have elliptics installed, and get some idea how to configure and operate it.  
 You also will need following packages installed:
 * elliptics
