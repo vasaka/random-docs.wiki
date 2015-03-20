@@ -224,6 +224,8 @@ See the CMake [project](https://github.com/vasaka/random-docs/tree/master/ellipt
 
 [Manifest](https://github.com/vasaka/random-docs/blob/master/elliptics/test_app_manifest_cpp.json), [profile](https://github.com/vasaka/random-docs/blob/master/elliptics/process_isolate.profile) and [upload comands](https://github.com/vasaka/random-docs/blob/master/elliptics/install_test_app_cpp.sh) are pretty much the same as those for python.
 
+Do not mix elliptics and cocain application manaagement, it crashes elliptics for me all the time.[TODO: should I file some bugs on that?]
+
 questions:
 how apps and profiles are matched when elliptics server side processing is used?  
 how to write responses in python?  
