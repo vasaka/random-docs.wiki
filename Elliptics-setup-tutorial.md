@@ -63,7 +63,7 @@ dnet_ioserv -c ioserv.json
 
 [TODO: add /etc/init.d script to make proper service]
 
-## balancing
+## Balancing
 On first run each node randomly selects a hash range for each 100Gb of free space on the filesystem, if you do not like this default behavior you can create ranges by hand on each node for example
 ```bash
 dd bs=64 count=10 if=/dev/urandom of=/elliptics/history/ids
