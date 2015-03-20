@@ -1,3 +1,4 @@
+[TODO] Add description how everything is async here, or link to docs where thi is described well
 ## Introduction
 
 This tutorial is intended to cover the gap in the reverbrain elliptics documentation in server side data processing topic which is outdated and incomplete.
@@ -77,7 +78,8 @@ It creates 10 random ranges, you can use it if you don't like how elliptics crea
 
 ## Python apps
 
-To run app in Cocaine you need an app, application manifest, and a profile.
+To run python app in Cocaine you need an app, application manifest, and a profile.  
+You will also need `cocaine-framework-python` package installed for python apps.
 
 The minimal python application  
 ```python
@@ -99,7 +101,7 @@ Manifest describes how application should run, basic one is just a binary name, 
 }
 ```
 
-Profile describes application isolation, it can be just a [process spawn](https://github.com/vasaka/random-docs/blob/master/elliptics/process_isolate.profile) or [TODO: add another option] or docker
+Profile describes application isolation, it can be just a [process spawn](https://github.com/vasaka/random-docs/blob/master/elliptics/process_isolate.profile) or cgroup or docker
 ```json
 
 {
@@ -144,6 +146,82 @@ app = Service("test_app")
 for i in app.enqueue("test_app@test_event", "Hello\n"):
     print i
 ```
+
+More elaborate [example](https://github.com/vasaka/random-docs/blob/master/elliptics/test_app.py) also writes data we send it to TESTKEY
+```python
+from cocaine.worker import Worker
+import elliptics
+elog = elliptics.Logger("/tmp/worker", 0)
+cfg = elliptics.Config()
+node = elliptics.Node(elog, cfg)
+node.add_remotes(["localhost:1025:2"])
+
+def test_event(request, response):
+    try:
+         data = yield request.read()
+         s = elliptics.Session(node)
+         s.set_groups([1])
+         event_size = struct.unpack('<i', data[80:84])[0]
+         s.write_data("TESTKEY", data[128 + event_size:], 0)
+    except Exception as err:
+         response.error(1, str(err))
+    finally:
+         response.close()
+
+W = Worker()
+W.run({"test_event" : test_event})
+```
+Yo can test it with dnet_ioclient
+```bash
+dnet_ioclient -r e_1:1025:2 -g 1 -c "test_app@test_event SOME_DATA"
+```
+After command success readin from TESTKEY should return TEST_DATA
+```bash
+dnet_ioclient -r e_1:1025:2 -g 1 -D TESTKEY
+```
+
+## C++ apps
+
+To run C++ app in Cocaine you need a compiled app, application manifest, and a profile.  
+You will also need `cocaine-framework-native` package installed for C++ apps.
+
+Minimal C++ application:
+```c++
+#include <cocaine/framework/dispatch.hpp>
+#include <cocaine/framework/logging.hpp>
+#include <iostream>
+
+using namespace ioremap;
+static void noop_function(cocaine::framework::response_ptr)
+{
+class app_t {
+public:
+    std::string id;
+    std::shared_ptr<cocaine::framework::logger_t> cocaine_log;
+    app_t(cocaine::framework::dispatch_t& dispatch)
+         : id(dispatch.id())
+         , cocaine_log(dispatch.service_manager()->get_system_logger())
+     {
+         COCAINE_LOG_INFO(cocaine_log, "%s, registering event handler(s)", id.c_str());
+         dispatch.on("test_event", this, &app_t::test_event);
+         COCAINE_LOG_INFO(cocaine_log, "%s, application started", id.c_str());
+     }
+     void test_event(const std::string &cocaine_event, const std::vector<std::string> &chunks, cocaine::framework::response_ptr response) {
+         COCAINE_LOG_INFO(cocaine_log, "echo: event: %s, data-size: %ld", cocaine_event.c_str(), context.data().size());
+         result.connect(std::bind(noop_function, response));
+     }
+};
+}
+
+int main(int argc, char **argv) {
+     return cocaine::framework::run<app_t>(argc, argv);
+}
+```
+This app creates a worker instance and registers a hander for "test_event".  
+
+See the CMake [project](https://github.com/vasaka/random-docs/tree/master/elliptics/test_app_cpp) for details on compilation. In short you hould compile wit std=c++11 and link against boost_thread, boost_system, boost_iostreams, elliptics_cpp, elliptics_client, cocaine-framework, ev.
+
+[Manifest](https://github.com/vasaka/random-docs/blob/master/elliptics/test_app_manifest_cpp.json), [profile](https://github.com/vasaka/random-docs/blob/master/elliptics/process_isolate.profile) and [upload comands](https://github.com/vasaka/random-docs/blob/master/elliptics/install_test_app_cpp.sh) are pretty much the same as those for python.
 
 questions:
 how apps and profiles are matched when elliptics server side processing is used?  
