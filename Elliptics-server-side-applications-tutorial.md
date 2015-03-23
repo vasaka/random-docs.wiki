@@ -224,6 +224,10 @@ See the CMake [project](https://github.com/vasaka/random-docs/tree/master/ellipt
 
 [Manifest](https://github.com/vasaka/random-docs/blob/master/elliptics/test_app_manifest_cpp.json), [profile](https://github.com/vasaka/random-docs/blob/master/elliptics/process_isolate.profile) and [upload comands](https://github.com/vasaka/random-docs/blob/master/elliptics/install_test_app_cpp.sh) are pretty much the same as those for python.
 
+## Python clent app
+
+[TODO]
+
 ## C++ client app
 
 Messages can be sent from client apps and even from workers, here is a small example how to do it:
@@ -238,6 +242,8 @@ session.set_groups({1});
 
 session.exec(NULL, -1, "test_app@test_event", "some random data!\n");
 ```
+
+Here we create a client node object, add remotes to bootstrap route table[TODO: should autodiscovery work here?], use it to init session, set target group to 1, and send message to all nodes in group with attached data.
 
 More elaborate example, that handles reply and sends message only to one node with target key [here](https://github.com/vasaka/random-docs/tree/master/elliptics/send_msg_cpp).
 
