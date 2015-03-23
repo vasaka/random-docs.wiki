@@ -68,8 +68,7 @@ On first run each node randomly selects a hash range for each 100Gb of free spac
 ```bash
 dd bs=64 count=10 if=/dev/urandom of=/elliptics/history/ids
 ```
-will make 10 random ranges on the node
-after that you can run dnet_balancer to achieve better range distribution.
+will make 10 random ranges on the node. After that you can run dnet_balancer to achieve better range distribution.
 ```bash
 dnet_balancer -r localhost:1025:2 -g 1 -c
 ```
