@@ -220,7 +220,7 @@ int main(int argc, char **argv) {
 ```
 This app creates a worker instance and registers a hander for "test_event".  
 
-See the CMake [project](https://github.com/vasaka/random-docs/tree/master/elliptics/test_app_cpp) for details on compilation. In short you hould compile wit std=c++11 and link against boost_thread, boost_system, boost_iostreams, elliptics_cpp, elliptics_client, cocaine-framework, ev.
+See the CMake [project](https://github.com/vasaka/random-docs/tree/master/elliptics/test_app_cpp) for details on compilation. In short you hould compile with std=c++11 and link against boost_thread, boost_system, boost_iostreams, elliptics_cpp, elliptics_client, cocaine-framework, ev.
 
 [Manifest](https://github.com/vasaka/random-docs/blob/master/elliptics/test_app_manifest_cpp.json), [profile](https://github.com/vasaka/random-docs/blob/master/elliptics/process_isolate.profile) and [upload comands](https://github.com/vasaka/random-docs/blob/master/elliptics/install_test_app_cpp.sh) are pretty much the same as those for python.
 
