@@ -1,7 +1,7 @@
 ## Introduction
 
 This tutorial is intended to provide updated info on how to set up elliptics.  
-Tutorial assumes that you work on ubuntu 14.04 or Debian 7, if you want use different distribution the only difference is package setup, which would be painful probably.
+Tutorial assumes that you work on Ubuntu 14.04 or Debian 7, if you want use different distribution the only difference is package setup.
 
 ## Overview
 
