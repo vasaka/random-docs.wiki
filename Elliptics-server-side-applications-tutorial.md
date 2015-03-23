@@ -44,7 +44,7 @@ Services section defines what services will be used in Cocaine layer
     }
 }
 ```  
-logging service and storage service are mandatory, storage should be set to elliptics, uploaded apps would be stored there[TODO: how change to file storage affect app distribution to nodes in case of elliptics managed Cocaine? in standalone Cocaine app will be upploaded to current node only].
+logging service and storage service are mandatory, storage should be set to elliptics, uploaded apps would be stored there[TODO: how change to file storage affect app distribution to nodes in case of elliptics managed Cocaine? in standalone Cocaine app will be uploaded to current node only].
 
 [TODO: residual from experiments, probably should be thrown away] 
 ```json
