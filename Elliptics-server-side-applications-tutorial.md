@@ -174,11 +174,11 @@ W.run({"test_event" : test_event})
 ```
 Yo can test it with dnet_ioclient
 ```bash
-dnet_ioclient -r e_1:1025:2 -g 1 -c "test_app@test_event SOME_DATA"
+dnet_ioclient -r localhost:1025:2 -g 1 -c "test_app@test_event SOME_DATA"
 ```
 After command success readin from TESTKEY should return TEST_DATA
 ```bash
-dnet_ioclient -r e_1:1025:2 -g 1 -D TESTKEY
+dnet_ioclient -r localhost:1025:2 -g 1 -D TESTKEY
 ```
 
 ## C++ apps
@@ -224,7 +224,46 @@ See the CMake [project](https://github.com/vasaka/random-docs/tree/master/ellipt
 
 [Manifest](https://github.com/vasaka/random-docs/blob/master/elliptics/test_app_manifest_cpp.json), [profile](https://github.com/vasaka/random-docs/blob/master/elliptics/process_isolate.profile) and [upload comands](https://github.com/vasaka/random-docs/blob/master/elliptics/install_test_app_cpp.sh) are pretty much the same as those for python.
 
-Do not mix elliptics and cocain application manaagement, it crashes elliptics for me all the time.[TODO: should I file some bugs on that?]
+## App management
+
+Elliptics provides some interface to manage aploaded apps, it is done with special messages
+```bash
+dnet_ioclient -r localhost:1025:2 -g 1 -c "test_app@start_task"
+```
+will start the app
+```bash
+dnet_ioclient -r localhost:1025:2 -g 1 -c "test_app@stop_task"
+```
+will stop the app
+```bash
+dnet_ioclient -r localhost:1025:2 -g 1 -c "test_app@info"
+```
+will output various info about the app, on my setup answer looks like this:
+```json
+test_app@info "{
+   "counters" : {},
+   "load-median" : 0,
+   "profile" : "test_app",
+   "queue" : {
+      "capacity" : 100,
+      "depth" : 0
+   },
+   "sessions" : {
+      "pending" : 0
+   },
+   "slaves" : {
+      "active" : 0,
+      "capacity" : 10,
+      "idle" : 0
+   },
+   "state" : "running"
+}
+"
+```
+
+To update app to the new version, you sould upload the new app version, then issue stop, then issue start commands.
+
+Do not mix elliptics and cocain application management, it crashes elliptics for me all the time.[TODO: should I file some bugs on that?]
 
 questions:
 how apps and profiles are matched when elliptics server side processing is used?  
