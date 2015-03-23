@@ -1,4 +1,3 @@
-[TODO] Add description how everything is async here, or link to docs where this is described well
 ## Introduction
 
 This tutorial is intended to cover the gap in the reverbrain elliptics documentation in server side data processing topic which is outdated and incomplete.
@@ -181,6 +180,8 @@ After command success reading from TESTKEY should return SOME_DATA
 dnet_ioclient -r localhost:1025:2 -g 1 -D TESTKEY
 ```
 
+More on [python api](http://doc.reverbrain.com/elliptics:api-python)
+
 ## C++ apps
 
 To run C++ app in Cocaine you need a compiled app, application manifest, and a profile.  
@@ -223,6 +224,8 @@ This app creates a worker instance and registers a hander for "test_event".
 See the CMake [project](https://github.com/vasaka/random-docs/tree/master/elliptics/test_app_cpp) for details on compilation. In short you should compile with std=c++11 and link against boost_thread, boost_system, boost_iostreams, elliptics_cpp, elliptics_client, cocaine-framework, ev.
 
 [Manifest](https://github.com/vasaka/random-docs/blob/master/elliptics/test_app_manifest_cpp.json), [profile](https://github.com/vasaka/random-docs/blob/master/elliptics/process_isolate.profile) and [upload commands](https://github.com/vasaka/random-docs/blob/master/elliptics/install_test_app_cpp.sh) are pretty much the same as those for python.
+
+More on [C++ api](http://doc.reverbrain.com/elliptics:api-cc)
 
 ## Python client app
 
