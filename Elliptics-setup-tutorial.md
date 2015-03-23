@@ -40,13 +40,13 @@ Lets overview parameters most relative to initial setup.
 "remote" : ["localhost:1025:2"],
 "address": ["localhost:1025:2-0"]
 ```
-Remotes is a list of nodes to connect format is address:port:family, family is 2 for ipv4 and 10 for ipv6, address is a list of addresses node listens to. address is an address list node litens to format is local_address:port:family-route_group. Documentation claims that you can use autodiscovery list and hostname keyword in address list to automate actual address discovery, but I never managed to make it work [TODO: find out what happened to those fetures].  
-To allow your nodes to connect point each node to several other nodes and add valid listen addres in addition or instead of localhost. Nodes will share route information and eventually each node will have full routing table.
+Remotes is a list of nodes to connect format is address:port:family, family is 2 for ipv4 and 10 for ipv6, address is a list of addresses node listens to. address is an address list node listens to format is local_address:port:family-route_group. Documentation claims that you can use autodiscovery list and hostname keyword in address list to automate actual address discovery, but I never managed to make it work [TODO: find out what happened to those features].  
+To allow your nodes to connect point each node to several other nodes and add valid listen address in addition or instead of localhost. Nodes will share route information and eventually each node will have full routing table.
 
 ```json
 "daemon": false
 ```
-With "daemon" set to false and logging to /dev/stderr you can immediately spot if something gone wrong, probavly you want to switch it to true and setup proper logging when setup is done.
+With "daemon" set to false and logging to /dev/stderr you can immediately spot if something gone wrong, probably you want to switch it to true and setup proper logging when setup is done.
 
 Also note that all directories mentioned in the config must exist or elliptics will fail to start, for the sample config it is two directories
 ```bash
@@ -54,7 +54,7 @@ mkdir -p /elliptics/history
 mkdir -p /elliptics/eblob
 ```
 
-[TODO: autodiscovery and hostname trick in configuration does not work, find out how to acheive this]
+[TODO: autodiscovery and hostname trick in configuration does not work, find out how to achieve this]
 
 You can run elliptics server node with
 ```bash
@@ -68,7 +68,7 @@ On first run each node randomly selects a hash range for each 100Gb of free spac
 ```bash
 dd bs=64 count=10 if=/dev/urandom of=/elliptics/history/ids
 ```
-after that you can run dnet_balancer to acheive better range distribution.
+after that you can run dnet_balancer to achieve better range distribution.
 ```bash
 dnet_balancer -r localhost:1025:2 -g 1 -c
 ```
@@ -79,6 +79,6 @@ dnet_balancer -r localhost:1025:2 -g 1 -u
 to update ranges on nodes.
 
 If you run balancing on the storage that already have the data you should run merge recovery.
-More on balancing [here](http://doc.reverbrain.com/elliptics:tools#dnet_balancer), recovery is discribed [here](http://doc.reverbrain.com/elliptics:replication)
+More on balancing [here](http://doc.reverbrain.com/elliptics:tools#dnet_balancer), recovery is described [here](http://doc.reverbrain.com/elliptics:replication)
 
 will make 10 random ranges on the node
