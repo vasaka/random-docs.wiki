@@ -1,4 +1,4 @@
-[TODO] Add description how everything is async here, or link to docs where thi is described well
+[TODO] Add description how everything is async here, or link to docs where this is described well
 ## Introduction
 
 This tutorial is intended to cover the gap in the reverbrain elliptics documentation in server side data processing topic which is outdated and incomplete.
