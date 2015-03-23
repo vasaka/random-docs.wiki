@@ -33,7 +33,7 @@ Or just run the [script](https://github.com/vasaka/random-docs/blob/master/ellip
 ## Configuring elliptics
 
 Elliptics is configured with json formatted configuration file, see [example](https://github.com/vasaka/random-docs/blob/master/elliptics/ioserv.json).  
-See reverbrain [documentation](http://doc.reverbrain.com/elliptics:configuration) on elliptics configuration parameters, it is good and up to date, but mix numeric and symbolic values for some parameters though.
+See reverbrain [documentation](http://doc.reverbrain.com/elliptics:configuration) on elliptics configuration parameters, it is good and up to date. [TODO: reverbrain doc mixw numeric and symbolic values for some parameters, find out which are correct].
 
 Lets overview parameters most relative to initial setup.
 ```json
