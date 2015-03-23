@@ -22,7 +22,7 @@ Elliptics has a mechanism to run apps on it's nodes intended for processing data
 Already configured elliptics should have one additional parameter in it's configuration file  
 `"srw_config": "/etc/elliptics/srw.json"`  
 this is a link to the Cocaine config. [Click for full sample config file](https://github.com/vasaka/random-docs/blob/master/elliptics/ioserv_srw.json).
-Note that all directories mentioned in the config must be created before launchig Elliptics.  
+Note that all directories mentioned in the config must be created before launching Elliptics.  
 To run elliptics with this config files put them to /etc/elliptics and run command  
 `dnet_ioserv -c /etc/elliptics/ioserv_srw.json`[TODO: I totally omit if it should run as root or own user, have to investigate]
 
