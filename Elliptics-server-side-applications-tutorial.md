@@ -224,7 +224,7 @@ See the CMake [project](https://github.com/vasaka/random-docs/tree/master/ellipt
 
 [Manifest](https://github.com/vasaka/random-docs/blob/master/elliptics/test_app_manifest_cpp.json), [profile](https://github.com/vasaka/random-docs/blob/master/elliptics/process_isolate.profile) and [upload commands](https://github.com/vasaka/random-docs/blob/master/elliptics/install_test_app_cpp.sh) are pretty much the same as those for python.
 
-## Python clent app
+## Python client app
 
 [TODO]
 
