@@ -68,6 +68,7 @@ On first run each node randomly selects a hash range for each 100Gb of free spac
 ```bash
 dd bs=64 count=10 if=/dev/urandom of=/elliptics/history/ids
 ```
+will make 10 random ranges on the node
 after that you can run dnet_balancer to achieve better range distribution.
 ```bash
 dnet_balancer -r localhost:1025:2 -g 1 -c
@@ -80,5 +81,3 @@ to update ranges on nodes.
 
 If you run balancing on the storage that already have the data you should run merge recovery.
 More on balancing [here](http://doc.reverbrain.com/elliptics:tools#dnet_balancer), recovery is described [here](http://doc.reverbrain.com/elliptics:replication)
-
-will make 10 random ranges on the node
