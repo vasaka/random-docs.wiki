@@ -286,7 +286,7 @@ test_app@info "{
 
 To update app to the new version, you should upload the new app version, then issue stop, then issue start commands.
 
-Do not mix elliptics and cocain application management, it crashes elliptics for me all the time.[TODO: should I file some bugs on that?]
+Do not mix elliptics and cocaine application management, it crashes elliptics for me all the time.[TODO: should I file some bugs on that?]
 
 questions:
 how apps and profiles are matched when elliptics server side processing is used?  
