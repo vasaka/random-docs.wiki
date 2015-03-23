@@ -224,6 +224,23 @@ See the CMake [project](https://github.com/vasaka/random-docs/tree/master/ellipt
 
 [Manifest](https://github.com/vasaka/random-docs/blob/master/elliptics/test_app_manifest_cpp.json), [profile](https://github.com/vasaka/random-docs/blob/master/elliptics/process_isolate.profile) and [upload comands](https://github.com/vasaka/random-docs/blob/master/elliptics/install_test_app_cpp.sh) are pretty much the same as those for python.
 
+## C++ client app
+
+Messages can be sent from client apps and even from workers, here is a small example how to do it:
+```c++
+dnet_log_level log_level = ioremap::elliptics::file_logger::parse_level("info");
+ioremap::elliptics::file_logger logger("/tmp/send_msg_log", log_level);
+ioremap::elliptics::node node(ioremap::elliptics::logger(logger, blackhole::log::attributes_t()));
+node.add_remote("localhost:1025:2");
+
+ioremap::elliptics::session session(node);
+session.set_groups({1});
+
+session.exec(NULL, -1, "test_app@test_event", "some random data!\n");
+```
+
+More elaborate example, that handles reply and sends message only to one node with target key [here](https://github.com/vasaka/random-docs/tree/master/elliptics/send_msg_cpp).
+
 ## App management
 
 Elliptics provides some interface to manage aploaded apps, it is done with special messages
