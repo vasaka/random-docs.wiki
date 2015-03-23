@@ -249,7 +249,7 @@ More elaborate example, that handles reply and sends message only to one node wi
 
 ## App management
 
-Elliptics provides some interface to manage aploaded apps, it is done with special messages
+Elliptics provides some interface to manage uploaded apps, it is done with special messages
 ```bash
 dnet_ioclient -r localhost:1025:2 -g 1 -c "test_app@start_task"
 ```
