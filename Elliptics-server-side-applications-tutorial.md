@@ -135,7 +135,7 @@ dnet_ioclient -r localhost:1025:2 -g 1 -c "test_app@test_event key_string"
 it should show acknowledge from the node with the key.  
 [TODO: add sending events from python and cpp code.]
 
-You also can run app using cocaine mechanism instead of elliptics events, in that case you should change the way events are registered[TODO: this thing with handlers bugs me alot]
+You also can run app using cocaine mechanism instead of elliptics events, in that case you should change the way events are registered[TODO: this thing with handlers bugs me a lot]
 ```python
 W = Worker()
 W.run({"test_app@test_event" : test_event})
