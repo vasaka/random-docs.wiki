@@ -284,7 +284,7 @@ test_app@info "{
 "
 ```
 
-To update app to the new version, you sould upload the new app version, then issue stop, then issue start commands.
+To update app to the new version, you should upload the new app version, then issue stop, then issue start commands.
 
 Do not mix elliptics and cocain application management, it crashes elliptics for me all the time.[TODO: should I file some bugs on that?]
 
