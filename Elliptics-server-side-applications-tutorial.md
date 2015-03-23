@@ -75,7 +75,7 @@ Note the commented line
 ```bash
 dd bs=64 count=10 if=/dev/urandom of=/elliptics/history/ids
 ```
-It creates 10 random ranges, you can use it if you don't like how elliptics create ranges by default.
+It creates 10 random key ranges, you can use it if you don't like how elliptics create ranges by default.
 
 ## Python apps
 
