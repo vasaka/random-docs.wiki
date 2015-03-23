@@ -176,7 +176,7 @@ Yo can test it with dnet_ioclient
 ```bash
 dnet_ioclient -r localhost:1025:2 -g 1 -c "test_app@test_event SOME_DATA"
 ```
-After command success readin from TESTKEY should return SOME_DATA
+After command success reading from TESTKEY should return SOME_DATA
 ```bash
 dnet_ioclient -r localhost:1025:2 -g 1 -D TESTKEY
 ```
