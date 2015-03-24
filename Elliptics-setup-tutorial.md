@@ -28,7 +28,26 @@ apt-get install elliptics
 ```
 Or just run the [script](https://github.com/vasaka/random-docs/blob/master/elliptics/ubuntu_install.sh) that does all this.
 
-## Preparing system (Debian 7[TODO])
+## Preparing system (Debian 7)
+
+Add reverbrain repositories to your sources list `/etc/apt/sources.list` by appending following lines
+```apt
+deb http://repo.reverbrain.com/wheezy/ current/amd64/
+deb http://repo.reverbrain.com/wheezy/ current/all/
+```
+Add reverbrain key to recognize package signatures.
+```bash
+curl http://repo.reverbrain.com/REVERBRAIN.GPG | apt-key add -
+```
+run
+```bash
+apt-get update
+```
+and install elliptics
+```bash
+apt-get install elliptics
+```
+Or just run the [script](https://github.com/vasaka/random-docs/blob/master/elliptics/ubuntu_install.sh) that does all this.
 
 ## Configuring elliptics
 
