@@ -34,7 +34,7 @@ This will fetch and install proper packages. Command `apt-get -f install -y` fix
 apt-get install python-pip
 pip install backports.ssl_match_hostname
 ```
-this will install dependency for python-tornado that is not in package dependencies.
+this will install dependency for python-tornado that is not in package dependencies. You can use [script](https://github.com/vasaka/random-docs/blob/master/elliptics/debian_install_srw.sh) to automate this task.
 
 After that you can install packages noramlly.
 
