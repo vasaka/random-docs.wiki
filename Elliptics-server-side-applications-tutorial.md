@@ -70,6 +70,21 @@ Storages section sets parameters for elliptics storage, list of nodes to connect
 ```
 
 I prepared [a mighty script](https://github.com/vasaka/random-docs/blob/master/elliptics/init.sh) that gets all initialization done and runs elliptics service as a reference  
+It creates all necessary directories and copies config files to the right place
+```bash
+mkdir -p /etc/elliptics
+mkdir -p /var/tmp/cocaine/ipc
+mkdir -p /var/tmp/cocaine/spool
+mkdir -p /elliptics/history
+mkdir -p /elliptics/eblob
+cp ioserv_srw.json /etc/elliptics
+cp srw.json /etc/elliptics
+```
+Then runs elliptics with that config
+```bash
+dnet_ioserv -c /etc/elliptics/ioserv_srw.json
+```
+
 Note the commented line
 ```bash
 dd bs=64 count=10 if=/dev/urandom of=/elliptics/history/ids
