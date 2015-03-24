@@ -32,8 +32,10 @@ This will fetch and install proper packages. Command `apt-get -f install -y` fix
 
 ```bash
 apt-get install python-pip
-pip install backports.ssl_match_hostname[TODO:why we need this?]
+pip install backports.ssl_match_hostname
 ```
+[TODO:why we need this?]
+
 After that you can install packages noramlly.
 
 ## Configuring elliptics
