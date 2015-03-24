@@ -34,7 +34,7 @@ This will fetch and install proper packages. Command `apt-get -f install -y` fix
 apt-get install python-pip
 pip install backports.ssl_match_hostname
 ```
-[TODO:why we need this?]
+this will install dependency for python-tornado that is not in package dependencies.
 
 After that you can install packages noramlly.
 
