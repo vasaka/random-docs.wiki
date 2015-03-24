@@ -229,11 +229,23 @@ More on [C++ api](http://doc.reverbrain.com/elliptics:api-cc)
 
 ## Python client app
 
-[TODO]
+Messages can be sent from python client apps and workers
+```python
+import elliptics
+
+elog = elliptics.Logger("/tmp/worker", 0)
+cfg = elliptics.Config()
+node = elliptics.Node(elog, cfg)
+node.add_remotes(["localhost:1025:2"])
+s = elliptics.Session(node)
+s.set_groups([1])
+s.exec_(event = "test_app@test_event", data = "MSG\n")
+```
+Here we create a client node, with logger and default config, adding remotes to bootstrap route table[TODO: should autodiscovery work here?], initialize sesson object with node, set groups we want to talk to and finally sending message with exec_
 
 ## C++ client app
 
-Messages can be sent from client apps and even from workers, here is a small example how to do it:
+As for python messages can be sent from C++ client apps and workers, process is very similar to python one:
 ```c++
 dnet_log_level log_level = ioremap::elliptics::file_logger::parse_level("info");
 ioremap::elliptics::file_logger logger("/tmp/send_msg_log", log_level);
@@ -246,7 +258,7 @@ session.set_groups({1});
 session.exec(NULL, -1, "test_app@test_event", "some random data!\n");
 ```
 
-Here we create a client node object, add remotes to bootstrap route table[TODO: should autodiscovery work here?], use it to init session, set target group to 1, and send message to all nodes in group with attached data.
+Here we create a client node object, adding remotes to bootstrap route table[TODO: should autodiscovery work here?], use it to init session, set target group to 1, and send message to all nodes in group with attached data.
 
 More elaborate example, that handles reply and sends message only to one node with target key [here](https://github.com/vasaka/random-docs/tree/master/elliptics/send_msg_cpp).
 
