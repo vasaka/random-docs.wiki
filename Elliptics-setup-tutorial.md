@@ -47,7 +47,7 @@ and install elliptics
 ```bash
 apt-get install elliptics
 ```
-Or just run the [script](https://github.com/vasaka/random-docs/blob/master/elliptics/ubuntu_install.sh) that does all this.
+Or just run the [script](https://github.com/vasaka/random-docs/blob/master/elliptics/debian_install.sh) that does all this.
 
 ## Configuring elliptics
 
