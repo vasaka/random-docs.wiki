@@ -16,6 +16,26 @@ You also will need following packages installed:
 
 Elliptics has a mechanism to run apps on it's nodes intended for processing data put into storage, app engine is event driven and provide mechanism to run data processing apps locally to the data. App engine is a layer on top of Cocaine, and provides own protocol for managing apps and messages. Attempts to mix Cocaine and elliptics app management lead to Elliptics crashes. [TODO: check that next is true] Each app[TODO: or even app instance?] uses its own Cocaine instance, so you won't get any Cocaine balancing capabilities.
 
+## Debian 7 additional steps
+
+Debian 7 needs some additional work to setup because cocaine-tools depend on some python packages from debian 8 (currently testing)
+* python-opster
+* python-tornado
+
+```bash
+curl http://ftp.cz.debian.org/debian/pool/main/p/python-opster/python-opster_4.1-1_all.deb -o python-opster_4.1-1_all.deb
+curl http://ftp.cz.debian.org/debian/pool/main/p/python-tornado/python-tornado_3.2.2-1.1_amd64.deb -o python-tornado_3.2.2-1.1_amd64.deb
+dpkg -i python-opster_4.1-1_all.deb python-tornado_3.2.2-1.1_amd64.deb
+apt-get -f install -y
+```
+This will fetch and install proper packages. Command `apt-get -f install -y` fixes dependencies that dpkg left unresolved.
+
+```bash
+apt-get install python-pip
+pip install backports.ssl_match_hostname[TODO:why we need this?]
+```
+After that you can install packages noramlly.
+
 ## Configuring elliptics
 
 Already configured elliptics should have one additional parameter in it's configuration file  
