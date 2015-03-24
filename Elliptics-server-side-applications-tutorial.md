@@ -117,11 +117,20 @@ Profile describes application isolation, it can be just a [process spawn](https:
 To upload this app to the elliptics you should issue [commands](https://github.com/vasaka/random-docs/blob/master/elliptics/install_test_app.sh):
 ```bash
 tar -cf test_app.tar test_app.py
+```
+Create a tar package with app
+```bash
 cocaine-tool app upload --manifest test_app_manifest.json --package test_app.tar --name test_app
+```
+upload app with attached manifest to elliptics using cocaine-tool
+```bash
 cocaine-tool profile upload --profile process_isolate.profile --name test_app
+```
+Upload profile[TODO: how profiles are matched to apps?] with name set to app name
+```bash
 dnet_ioclient -r localhost:1025:2 -g 1 -c "test_app@start-task"
 ```
-Here we create a tar package with app, upload app with attached manifest to elliptics using cocaine-tool, upload profile[TODO: how profiles are matched to apps?] with name set to app name and send event to start that app.
+Send event to start that app.
 
 You can test that app is working by calling
 ```bash
