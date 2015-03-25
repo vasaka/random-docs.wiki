@@ -197,6 +197,8 @@ More elaborate [example](https://github.com/vasaka/random-docs/blob/master/ellip
 ```python
 from cocaine.worker import Worker
 import elliptics
+import struct
+
 elog = elliptics.Logger("/tmp/worker", 0)
 cfg = elliptics.Config()
 node = elliptics.Node(elog, cfg)
