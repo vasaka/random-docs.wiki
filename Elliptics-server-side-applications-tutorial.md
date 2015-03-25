@@ -131,14 +131,14 @@ W.run({"test_event" : test_event})
 ```
 This app creates a worker instance and registers a hander for "test_event" which just does nothing.
 
-Manifest describes how application should run, basic one is just a binary name, see [example](https://github.com/vasaka/random-docs/blob/master/elliptics/test_app_manifest.json)
+Manifest describes how application should run, basic one is just a binary name, see [example manifest](https://github.com/vasaka/random-docs/blob/master/elliptics/test_app_manifest.json)
 ```json
 {
     "slave" : "test_app.py",
 }
 ```
 
-Profile describes application isolation, it can be just a [process spawn](https://github.com/vasaka/random-docs/blob/master/elliptics/process_isolate.profile) or cgroup or docker
+Profile describes application isolation, it can be just a [process spawn profile](https://github.com/vasaka/random-docs/blob/master/elliptics/process_isolate.profile) or cgroup or docker
 ```json
 
 {
