@@ -98,4 +98,11 @@ dnet_balancer -r localhost:1025:2 -g 1 -u
 to update ranges on nodes.
 
 If you run balancing on the storage that already have the data you should run merge recovery.
-More on balancing [here](http://doc.reverbrain.com/elliptics:tools#dnet_balancer), recovery is described [here](http://doc.reverbrain.com/elliptics:replication)
+More on balancing [here](http://doc.reverbrain.com/elliptics:tools#dnet_balancer)
+
+== Recovery ==
+
+Recovery is described [here](http://doc.reverbrain.com/elliptics:replication)
+
+Questions:  
+if werecover keys from dump file how we handle namespaces?
