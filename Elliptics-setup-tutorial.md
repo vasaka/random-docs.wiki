@@ -105,4 +105,4 @@ More on balancing [here](http://doc.reverbrain.com/elliptics:tools#dnet_balancer
 Recovery is described [here](http://doc.reverbrain.com/elliptics:replication)
 
 Questions:  
-if werecover keys from dump file how we handle namespaces?
+if we recover keys from dump file how we handle namespaces?
