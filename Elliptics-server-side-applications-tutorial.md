@@ -36,6 +36,8 @@ pip install backports.ssl_match_hostname
 ```
 this will install dependency for python-tornado that is not in package dependencies. You can use [script](https://github.com/vasaka/random-docs/blob/master/elliptics/debian_install_srw.sh) to automate this task.
 
+_It is better to build package for debian using ubuntu debianization instead of installing package with pip http://packages.ubuntu.com/source/utopic/backports.ssl-match-hostname_
+
 After that you can install packages noramlly.
 
 ## Configuring elliptics
